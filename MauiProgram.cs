@@ -1,10 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
+using KantorBankowy.Services;
+using KantorBankowy.ViewModels;
 
 namespace KantorBankowy
 {
     public static class MauiProgram
     {
-        public static MauiApp CreateMauiApp()
+        public static object CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
             builder
@@ -16,9 +18,11 @@ namespace KantorBankowy
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            // builder.Logging.AddDebug;
 #endif
-
+            builder.Services.AddSingleton<NbpSerwis>();
+            builder.Services.AddTransient<MainViewModel>();
+            builder.Services.AddTransient<MainPage>();
             return builder.Build();
         }
     }

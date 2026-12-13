@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KantorBankowy.InfoPage"
+             Title="Co to znaczy?">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Jak czytać progi kursów?" FontSize="22" FontAttributes="Bold" />
+
+            <Border StrokeShape="RoundRectangle 10" Padding="14" BackgroundColor="#E8F5E9">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ZIELONY – Kurs bardzo korzystny" FontAttributes="Bold" TextColor="Green" />
+                    <Label Text="EUR &lt; 4,25 zł | USD &lt; 3,95 zł | CHF &lt; 4,50 zł" FontSize="13" />
+                    <Label Text="Dobry moment na zakup waluty przed wyjazdem lub większymi zakupami." FontSize="13" TextColor="#333" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 10" Padding="14" BackgroundColor="#FFF3E0">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="POMARAŃCZOWY – Kurs neutralny" FontAttributes="Bold" TextColor="DarkOrange" />
+                    <Label Text="EUR: 4,25–4,35 zł | USD: 3,95–4,10 zł | CHF: 4,50–4,65 zł" FontSize="13" />
+                    <Label Text="Standardowy poziom rynkowy. Wymieniaj tylko kwoty potrzebne na bieżąco." FontSize="13" TextColor="#333" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 10" Padding="14" BackgroundColor="#FFEBEE">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="CZERWONY – Kurs wysoki" FontAttributes="Bold" TextColor="Red" />
+                    <Label Text="EUR &gt; 4,35 zł | USD &gt; 4,10 zł | CHF &gt; 4,65 zł" FontSize="13" />
+                    <Label Text="Waluta jest droga. Jeśli nie musisz, wstrzymaj się z wymianą." FontSize="13" TextColor="#333" />
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,8" />
+
+            <Label Text="Szybki kalkulator (PLN → Waluta)" FontSize="18" FontAttributes="Bold" />
+            <Entry x:Name="KwotaPlnEntry" Placeholder="Wpisz kwotę w PLN (np. 1000)" Keyboard="Numeric" />
+            <Entry x:Name="KursEntry" Placeholder="Wpisz kurs waluty (np. 4.28)" Keyboard="Numeric" />
+            <Button Text="Przelicz" Clicked="OnPrzeliczClicked" />
+            <Label x:Name="WynikLabel" Text="Wynik: -" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

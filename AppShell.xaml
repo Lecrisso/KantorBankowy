@@ -6,9 +6,15 @@
     xmlns:local="clr-namespace:KantorBankowy"
     Title="KantorBankowy">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Kantor"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+        <ShellContent
+            Title="Co to znaczy?"
+            ContentTemplate="{DataTemplate local:InfoPage}"
+            Route="InfoPage" />
+    </TabBar>
 
 </Shell>

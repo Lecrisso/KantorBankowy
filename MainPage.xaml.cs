@@ -1,24 +1,39 @@
-﻿namespace KantorBankowy
+﻿using KantorBankowy.ViewModels;
+
+namespace KantorBankowy;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    private readonly MainViewModel _vm;
+
+    public MainPage(MainViewModel vm)
     {
-        int count = 0;
+        InitializeComponent();
+        _vm = vm;
+        BindingContext = _vm;
 
-        public MainPage()
+        _vm.OdswiezWykresEvent += () => WykresView.Invalidate();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (_vm.OdswiezCommand.CanExecute(null))
+            _vm.OdswiezCommand.Execute(null);
+    }
+
+    private void OnWykresDotkniety(object? sender, TouchEventArgs e)
+    {
+        if (e.Touches.Length == 0 || _vm.Wykres == null)
+            return;
+
+        float x = e.Touches[0].X;
+        int nowyIndeks = _vm.Wykres.ObliczIndeksZPozycjiX(x, (float)WykresView.Width);
+
+        if (_vm.Wykres.WybranyIndeks != nowyIndeks)
         {
-            InitializeComponent();
-        }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            _vm.Wykres.WybranyIndeks = nowyIndeks;
+            WykresView.Invalidate();
         }
     }
 }
