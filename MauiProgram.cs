@@ -20,6 +20,8 @@ namespace KantorBankowy
 #if DEBUG
             // builder.Logging.AddDebug;
 #endif
+            builder.Services.AddTransient<PortfelViewModel>();
+            builder.Services.AddTransient<PortfelPage>();
             builder.Services.AddSingleton<NbpSerwis>();
             builder.Services.AddTransient<MainViewModel>();
             builder.Services.AddTransient<MainPage>();

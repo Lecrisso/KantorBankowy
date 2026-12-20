@@ -15,6 +15,10 @@
             Title="Co to znaczy?"
             ContentTemplate="{DataTemplate local:InfoPage}"
             Route="InfoPage" />
+        <ShellContent
+            Title="Portfel"
+            ContentTemplate="{DataTemplate local:PortfelPage}"
+            Route="PortfelPage" />
     </TabBar>
 
 </Shell>
