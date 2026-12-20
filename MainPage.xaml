@@ -36,6 +36,9 @@
                 <Label Text="{Binding OcenaKursu}"
                        FontSize="13"
                        TextColor="{Binding KolorKursu}" />
+                <Label Text="{Binding OstatniaAktualizacjaTekst}"
+                       FontSize="12"
+                       TextColor="#70757A" />
             </VerticalStackLayout>
 
             <!-- Pasek wyboru okresu wykresu: 5D, 1M, 3M, 1R -->

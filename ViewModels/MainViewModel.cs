@@ -96,6 +96,9 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string _komunikatBledu = string.Empty;
 
+    [ObservableProperty]
+    private string _ostatniaAktualizacjaTekst = "Ostatnia aktualizacja: --:--:--";
+
     private bool MoznaPobrac() => !IsBusy;
 
     [RelayCommand(CanExecute = nameof(MoznaPobrac))]
@@ -140,6 +143,7 @@ public partial class MainViewModel : ObservableObject
 
                 UstawOceneIKolor(dane.Kod, Kurs);
                 PrzeliczKwote();
+                OstatniaAktualizacjaTekst = $"Ostatnia aktualizacja: {DateTime.Now:HH:mm:ss}";
 
                 Wykres = new WykresDrawable
                 {
