@@ -13,6 +13,11 @@ public partial class MainPage : ContentPage
         BindingContext = _vm;
 
         _vm.OdswiezWykresEvent += () => WykresView.Invalidate();
+        _vm.PowiadomienieEvent += async (tytul, tresc) =>
+        {
+            await Task.Delay(500);
+            await MainThread.InvokeOnMainThreadAsync(() => DisplayAlert(tytul, tresc, "OK"));
+        };
     }
 
     protected override void OnAppearing()

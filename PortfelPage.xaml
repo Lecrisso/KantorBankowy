@@ -13,7 +13,7 @@
 
             <Border StrokeShape="RoundRectangle 12" Stroke="#3C4043" BackgroundColor="#282A2F" Padding="16">
                 <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
-                    <Label Text="��czny zysk / strata portfela" FontSize="13" TextColor="#9AA0A6" HorizontalOptions="Center" />
+                    <Label Text="Łączny zysk / strata portfela" FontSize="13" TextColor="#9AA0A6" HorizontalOptions="Center" />
                     <Label Text="{Binding CalyZyskTekst}"
                            FontSize="28"
                            FontAttributes="Bold"
@@ -24,13 +24,13 @@
 
             <Border StrokeShape="RoundRectangle 12" Stroke="#3C4043" BackgroundColor="#282A2F" Padding="16">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Dodaj posiadan� walut�" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Dodaj posiadaną walutę" FontSize="15" FontAttributes="Bold" TextColor="White" />
                     <Picker ItemsSource="{Binding DostepneWaluty}"
                             SelectedItem="{Binding WybranaWaluta}"
                             TextColor="White"
                             BackgroundColor="#1F2024" />
                     <Entry Text="{Binding IloscTekst}"
-                           Placeholder="Ilo�� waluty (np. 200)"
+                           Placeholder="Ilość waluty (np. 200)"
                            PlaceholderColor="#70757A"
                            Keyboard="Numeric"
                            TextColor="White"
@@ -50,7 +50,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="Przelicz zyski na �ywo"
+            <Button Text="Przelicz zyski na żywo"
                     Command="{Binding OdswiezZyskiCommand}"
                     BackgroundColor="#3C4043"
                     TextColor="White" />
@@ -61,8 +61,8 @@
                         <Border StrokeShape="RoundRectangle 10" Stroke="#3C4043" BackgroundColor="#282A2F" Padding="14" Margin="0,5">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                                 <VerticalStackLayout Grid.Column="0" Spacing="3">
-                                    <Label Text="{Binding KodWaluty, StringFormat='{0}'}" FontSize="16" FontAttributes="Bold" TextColor="White" />
-                                    <Label Text="{Binding Ilosc, StringFormat='Ilo��: {0:F2}'}" FontSize="13" TextColor="#9AA0A6" />
+                                    <Label Text="{Binding KodWaluty}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                    <Label Text="{Binding Ilosc, StringFormat='Ilość: {0:F2}'}" FontSize="13" TextColor="#9AA0A6" />
                                     <Label Text="{Binding KursZakupu, StringFormat='Kupiono po: {0:F4} PLN'}" FontSize="13" TextColor="#9AA0A6" />
                                     <Label Text="{Binding AktualnyKurs, StringFormat='Aktualny kurs: {0:F4} PLN'}" FontSize="13" TextColor="#9AA0A6" />
                                     <Label Text="{Binding DataTekst, StringFormat='Data zakupu: {0}'}" FontSize="12" TextColor="#70757A" />
@@ -73,7 +73,7 @@
                                 </VerticalStackLayout>
 
                                 <Button Grid.Column="1"
-                                        Text="Usu�"
+                                        Text="Usuń"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PortfelViewModel}}, Path=UsunPozycjeCommand}"
                                         CommandParameter="{Binding .}"
                                         BackgroundColor="#4A2525"

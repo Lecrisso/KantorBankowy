@@ -23,7 +23,6 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string _wybranyZakres = "1M";
 
-    // Kolory przycisków zakresu (aktywny ma szarą pigułkę jak w Google)
     public Color Kolor5D => WybranyZakres == "5D" ? Color.FromArgb("#3C4043") : Colors.Transparent;
     public Color Kolor1M => WybranyZakres == "1M" ? Color.FromArgb("#3C4043") : Colors.Transparent;
     public Color Kolor3M => WybranyZakres == "3M" ? Color.FromArgb("#3C4043") : Colors.Transparent;
@@ -60,6 +59,9 @@ public partial class MainViewModel : ObservableObject
     private string _wynikPrzeliczenia = "-";
 
     public event Action? OdswiezWykresEvent;
+
+    public event Action<string, string>? PowiadomienieEvent;
+    private string _ostatniTypPowiadomienia = "";
 
     partial void OnWybranaWalutaChanged(string value)
     {
@@ -130,7 +132,6 @@ public partial class MainViewModel : ObservableObject
                 NazwaWaluty = $"{dane.Waluta.ToUpper()} ({dane.Kod})";
                 Kurs = ostatnia.KursSredni;
 
-                // Obliczenie zmiany procentowej i kwotowej w wybranym okresie
                 double roznica = ostatnia.KursSredni - pierwsza.KursSredni;
                 double procent = (roznica / pierwsza.KursSredni) * 100;
                 string znak = roznica >= 0 ? "+" : "";
@@ -205,6 +206,30 @@ public partial class MainViewModel : ObservableObject
         {
             OcenaKursu = "Kurs wysoki – wstrzymaj się z większą wymianą";
             KolorKursu = Color.FromArgb("#F28B82");
+        }
+
+        string klucz;
+        if (kurs < niski)
+        {
+            klucz = $"{kod}_KUPNO";
+            if (_ostatniTypPowiadomienia != klucz)
+            {
+                _ostatniTypPowiadomienia = klucz;
+                PowiadomienieEvent?.Invoke(
+                    "Dobry moment na KUPNO",
+                    $"Kurs {kod} spadł do {kurs:F4} PLN (poniżej {niski:F2} PLN).");
+            }
+        }
+        else if (kurs > wysoki)
+        {
+            klucz = $"{kod}_SPRZEDAZ";
+            if (_ostatniTypPowiadomienia != klucz)
+            {
+                _ostatniTypPowiadomienia = klucz;
+                PowiadomienieEvent?.Invoke(
+                    "Dobry moment na SPRZEDAŻ",
+                    $"Kurs {kod} wzrósł do {kurs:F4} PLN (powyżej {wysoki:F2} PLN).");
+            }
         }
     }
 }

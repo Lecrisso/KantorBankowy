@@ -115,12 +115,20 @@ public partial class PortfelViewModel : ObservableObject
 
         foreach (var poz in tymczasowa)
         {
-            if (kursy.TryGetValue(poz.KodWaluty, out double aktKurs))
+            double aktKurs = kursy.TryGetValue(poz.KodWaluty, out double k) ? k : poz.AktualnyKurs;
+            var zaktualizowana = new PozycjaPortfela
             {
-                poz.AktualnyKurs = aktKurs;
-                sumaZysku += poz.ZyskPln;
-            }
-            Pozycje.Add(poz);
+                KodWaluty = poz.KodWaluty,
+                Ilosc = poz.Ilosc,
+                KursZakupu = poz.KursZakupu,
+                DataZakupu = poz.DataZakupu,
+                AktualnyKurs = aktKurs
+            };
+
+            if (aktKurs > 0)
+                sumaZysku += zaktualizowana.ZyskPln;
+
+            Pozycje.Add(zaktualizowana);
         }
 
         string znak = sumaZysku >= 0 ? "+" : "";
